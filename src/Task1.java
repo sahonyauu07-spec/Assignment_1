@@ -1,19 +1,27 @@
-public class Task1 {
+import java.util.Scanner;
 
-    public static int sumDigitsRec(int n, int[] calls) {
+public class Task1 {
+    public static long sumDigitsBase(long n, int base, int[] calls) {
         calls[0]++;
-        n = Math.abs(n);
-        if (n < 10) {
+        if (base < 2) {
+            throw new IllegalArgumentException("Base must be >= 2");
+        }
+        if (n < 0) {
+            n = -n;
+        }
+        if (n < base) {
             return n;
         }
-        return (n % 10) + sumDigitsRec(n / 10, calls);
+        return (n % base) + sumDigitsBase(n / base, base, calls);
     }
 
     public static void main(String[] args) {
-        int x = 12345; // подставьте свой x
-        int[] calls = new int[1];
+        Scanner sc = new Scanner(System.in);
+        long n = sc.nextLong();
+        int base = sc.nextInt();
 
-        int result = sumDigitsRec(x, calls);
-        System.out.println("result = " + result + ", calls = " + calls[0]);
+        int[] calls = new int[1];
+        long res = sumDigitsBase(n, base, calls);
+        System.out.println(res + " (calls: " + calls[0] + ")");
     }
 }
