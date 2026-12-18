@@ -1,27 +1,27 @@
+
 import java.util.Scanner;
 
 public class Task1 {
-    public static long sumDigitsBase(long n, int base, int[] calls) {
-        calls[0]++;
-        if (base < 2) {
-            throw new IllegalArgumentException("Base must be >= 2");
+    static int calls = 0;
+
+    static int sumDigits(int n, int b) {
+        calls++;
+
+        if (n == 0) {
+            return 0;
         }
-        if (n < 0) {
-            n = -n;
-        }
-        if (n < base) {
-            return n;
-        }
-        return (n % base) + sumDigitsBase(n / base, base, calls);
+
+        return n % b + sumDigits(n / b, b);
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        long n = sc.nextLong();
-        int base = sc.nextInt();
 
-        int[] calls = new int[1];
-        long res = sumDigitsBase(n, base, calls);
-        System.out.println(res + " (calls: " + calls[0] + ")");
+        int n = sc.nextInt();
+        int b = sc.nextInt();
+
+        System.out.println("Sum = " + sumDigits(n, b));
+        System.out.println("Calls = " + calls);
     }
 }
+
